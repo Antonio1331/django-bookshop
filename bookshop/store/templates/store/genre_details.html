@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ genre.name }}</title>
+</head>
+<body>
+    <h1>{{ genre.name }}</h1>
+    <h3>Kitoblar:</h3>
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }}</li>
+        {% empty %}
+            <li>Bu janrda kitoblar yo'q</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'home' %}">⬅ Bosh sahifaga qaytish</a>
+</body>
+</html>
