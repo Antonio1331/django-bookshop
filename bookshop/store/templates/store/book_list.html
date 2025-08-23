@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Kitoblar{% endblock %}
+
+{% block content %}
+<h1>{% if active_genre %}{{ active_genre.name }}{% else %}Barcha kitoblar{% endif %}</h1>
+
+<div class="grid">
+  {% for b in books %}
+    <article>
+      <a href="{% url 'store:detail' b.pk %}">
+        {% if b.cover %}
+          <img src="{{ b.cover.url }}" alt="{{ b.title }}" width="120">
+        {% endif %}
+        <h2>{{ b.title }}</h2>
+        <p>{{ b.author }}</p>
+        <p>{{ b.price }} so'm</p>
+      </a>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

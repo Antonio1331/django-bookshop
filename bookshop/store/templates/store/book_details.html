@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<h1>{{ book.title }}</h1>
+{% if book.cover %}
+  <img src="{{ book.cover.url }}" alt="{{ book.title }}" width="200">
+{% endif %}
+<p><b>Muallif:</b> {{ book.author }}</p>
+<p><b>Janr:</b> {{ book.genre.name }}</p>
+<p><b>Narx:</b> {{ book.price }} so‘m</p>
+<p>{{ book.description }}</p>
+{% endblock %}

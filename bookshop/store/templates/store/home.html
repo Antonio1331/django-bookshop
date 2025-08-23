@@ -1,36 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <title>Book Store</title>
+    <title>Kitoblar do'koni</title>
 </head>
 <body>
-    <h1>📚 Book Store</h1>
+    <h1>Kitoblar ro'yxati</h1>
 
-    <h2>Genres</h2>
-    <ul>
-        {% for genre in genres %}
-            <li>
-                <a href="{% url 'store:genre_detail' genre.slug %}">{{ genre.name }}</a>
-
-                    {{ genre.name }}
-                </a>
-            </li>
-        {% empty %}
-            <li>No genres available.</li>
-        {% endfor %}
-    </ul>
-
-    <h2>All Books</h2>
     <ul>
         {% for book in books %}
             <li>
-                <strong>{{ book.title }}</strong> — {{ book.author }}
+                <h2>{{ book.title }}</h2>
+                <p>Muallif: {{ book.author }}</p>
+                <p>Narxi: {{ book.price }} so'm</p>
+                {% if book.cover %}
+                    <img src="{{ book.cover.url }}" alt="{{ book.title }}" width="120">
+                {% endif %}
             </li>
         {% empty %}
-            <li>No books available.</li>
+            <p>Hozircha kitob yo'q.</p>
         {% endfor %}
     </ul>
-
 </body>
 </html>
