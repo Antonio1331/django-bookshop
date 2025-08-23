@@ -3,7 +3,7 @@ from .models import Genre, Book
 
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
-    list_display = ('title', 'author', 'price')   # faqat mavjud fieldlar
+    list_display = ('title', 'author', 'price')
     search_fields = ('title', 'author')
 
 @admin.register(Genre)
